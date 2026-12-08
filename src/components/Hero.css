@@ -1,11 +1,33 @@
-/* hero.css */
-/* Using TailwindCSS with @apply */
+/* Hero.css */
+/* Full-bleed comic cover: split-complementary mint-teal ground, static Ben-Day dot screen,
+   flush trade dress (top-left issue corner box + lower-left Code 128B barcode). */
 .hero-container {
   @apply relative flex max-w-full items-start justify-center overflow-hidden;
   height: 100svh;
   container-type: size;
   --hero-aspect: var(--hero-aspect-wide);
   --hero-frame-width: min(100cqw, calc(100cqh * var(--hero-aspect)));
+  background-color: var(--color-cover-mint);
+  background-image: linear-gradient(
+    180deg,
+    var(--color-cover-mint) 0%,
+    var(--color-cover-mint) 32%,
+    var(--color-cover-mintDeep) 100%
+  );
+}
+
+/* Subtle static Ben-Day halftone screen across the cover ground. */
+.hero-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgb(var(--color-ink-rgb) / 0.055) 1.25px, transparent 1.4px),
+    radial-gradient(circle, rgb(var(--color-ink-rgb) / 0.055) 1.25px, transparent 1.4px);
+  background-size: 9px 9px;
+  background-position: 0 0, 4.5px 4.5px;
 }
 
 /* Wide and portrait plates cross over in screen coverage near a 7:8 aspect ratio. */
@@ -18,30 +40,40 @@
 /* Largest box of the artwork's aspect that fits the hero. */
 .hero-frame {
   @apply relative shrink-0;
+  z-index: 1;
   width: var(--hero-frame-width);
   aspect-ratio: var(--hero-aspect);
 }
 
-/* No fill of its own: the art's transparent ground shows the page paper. */
 .hero-picture {
   @apply block h-full w-full;
 }
 
-/* Ink on the page. Painted pixels are opaque, so the paper tooth would stop
-   at the transparent ground. Multiply prints the watercolor and the figures
-   into the stock; clear pixels stay the page. */
+/* Opaque blending keeps concrete blocks, white shirts, and marker backsplash
+   crisp against the saturated cover ground. */
 .hero-image {
-  @apply z-0 h-full w-full object-contain object-top mix-blend-multiply;
+  @apply z-0 h-full w-full object-contain object-top;
+  mix-blend-mode: normal;
 }
 
-@media print, (forced-colors: active) {
-  .hero-image {
-    mix-blend-mode: normal;
+.top-content-wrapper {
+  @apply absolute top-0 left-0 right-0 z-20 flex flex-col items-center justify-center;
+}
+
+/* Give the flush top-left issue corner box clean horizontal clearance on desktop
+   without shifting the nav on ultrawide viewports where it already clears. */
+@media (min-width: 768px) {
+  .hero-container .cover-nav {
+    --cover-nav-width: min(100cqw, max(var(--hero-frame-width), 48rem));
+    padding-left: max(
+      calc(var(--hero-frame-width) * 0.015),
+      calc(5.25rem - (100cqw - var(--cover-nav-width)) / 2)
+    );
   }
 }
 
 .comic-title {
-  @apply flex items-center justify-center;
+  @apply z-20 flex items-center justify-center;
   width: var(--hero-frame-width);
   min-width: 0;
   padding-inline: calc(var(--hero-frame-width) * 0.045);
@@ -66,19 +98,7 @@
   }
 }
 
-.top-content-wrapper {
-  @apply absolute top-0 left-0 right-0 flex flex-col justify-center items-center;
-}
-
-.comic-title, .top-content-wrapper {
-  @apply z-20;
-}
-
-/* Landscape: the wordmark goes behind the crane. The plate is multiplied into
-   the paper, so dropping the title's z-index lets the letters show through the
-   hook. Knock the wordmark out where the plate is opaque instead; the crane,
-   already printed on the paper, shows through the hole. One line of nav is
-   2.75rem; the inline script corrects it if the links wrap. */
+/* Landscape: the wordmark goes behind the crane via xor knockout mask. */
 @media (orientation: landscape) {
   .comic-title {
     --cover-nav-offset: 2.75rem;
@@ -95,7 +115,126 @@
   }
 }
 
-/* On the first viewport, not the artwork. The right edge tracks the cover wordmark. */
+/* Authentic newsstand top-left issue corner box: flush to the trim edges, flat ink rules, zero drop shadow. */
+.cover-corner-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 4.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  background: var(--color-cover-stock);
+  border-right: var(--panel-border) solid var(--color-ink);
+  border-bottom: var(--panel-border) solid var(--color-ink);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cover-corner-brand {
+  background: var(--color-ink);
+  color: var(--color-cover-stock);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 0.24rem 0.2rem 0.16rem;
+}
+
+.cover-corner-issue {
+  padding: 0.28rem 0.2rem 0.22rem;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+}
+
+.cover-corner-meta {
+  border-top: 2px solid var(--color-ink);
+  background: var(--color-cover-spotlight);
+  color: var(--color-ink);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  padding: 0.18rem 0.2rem 0.14rem;
+}
+
+@media (max-width: 767px) {
+  .cover-corner-box {
+    width: 3.75rem;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+  }
+
+  .cover-corner-brand {
+    font-size: 0.62rem;
+  }
+
+  .cover-corner-issue {
+    padding: 0.22rem 0.15rem 0.18rem;
+    font-size: 1.15rem;
+  }
+
+  .cover-corner-meta {
+    font-size: 0.56rem;
+  }
+}
+
+/* Flush lower-left comic barcode box: scannable Code 128B easter egg.
+   Hidden only on very narrow screens (< 440px) where it would crowd the gold seal. */
+.cover-barcode {
+  display: none;
+}
+
+@media (min-width: 440px) {
+  .cover-barcode {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 5.5rem;
+    padding: 0.24rem 0 0.18rem;
+    background: var(--color-cover-stock);
+    color: var(--color-ink);
+    border-top: 2px solid var(--color-ink);
+    border-right: 2px solid var(--color-ink);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .cover-barcode-label {
+    font-family: var(--font-display);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    line-height: 1.05;
+    text-align: center;
+    margin-bottom: 0.14rem;
+  }
+
+  .cover-barcode-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .cover-barcode {
+    width: 6.75rem;
+    padding: 0.28rem 0 0.22rem;
+  }
+
+  .cover-barcode-label {
+    font-size: 0.65rem;
+    margin-bottom: 0.16rem;
+  }
+}
+
+/* On the first viewport, anchored to the cover's right edge to balance the flush left barcode. */
 .bottom-container {
   @apply absolute inset-x-0 bottom-0 z-10;
 }
@@ -103,13 +242,11 @@
 .bottom-column {
   display: flex;
   justify-content: flex-end;
-  width: var(--hero-frame-width);
-  margin-inline: auto;
-  padding-inline: calc(var(--hero-frame-width) * 0.045);
+  width: 100%;
+  padding-inline: clamp(0.75rem, 1.8vw, 1.5rem);
 }
 
-/* Tucked into the open paper wedge under the rising right end of the wordmark,
-   high enough to stay clear of the crane chain and cyan watercolor wash below. */
+/* Tucked into the open wedge under the rising right end of the wordmark. */
 .hero-script {
   @apply z-10 m-0 flex flex-col items-end py-0 text-right font-script text-ink;
   width: var(--hero-frame-width);
@@ -124,9 +261,6 @@
   display: block;
 }
 
-/* Portrait plate (< 7:8): narrow the column right of the chain so the second phrase
-   wraps onto a third line ("Utility-scale / knowledge / infrastructure"), freeing
-   room for a much larger, more legible script size. */
 @media (max-aspect-ratio: 7 / 8) {
   .hero-script {
     margin-top: calc(var(--hero-frame-width) * -0.012);
@@ -136,8 +270,7 @@
   }
 }
 
-/* Tall phones (taller than ~2.12:1) expose open paper below the portrait plate's workers;
-   center the subtitle in that lower band above the social seal. */
+/* Tall phones expose open cover below the portrait plate's workers. */
 @container (max-aspect-ratio: 100 / 214) {
   .hero-script {
     position: absolute;
@@ -181,4 +314,15 @@
 
 .bottomwrapper {
   @apply mb-3 flex w-max max-w-full flex-col items-center justify-center;
+}
+
+@media print, (forced-colors: active) {
+  .hero-container {
+    background-color: transparent;
+    background-image: none;
+  }
+
+  .hero-container::before {
+    display: none;
+  }
 }

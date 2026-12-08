@@ -21,7 +21,6 @@
   background-repeat: repeat;
   background-size: var(--paper-texture-size);
   mix-blend-mode: multiply;
-  opacity: 0.9;
 }
 
 @media print, (forced-colors: active) {

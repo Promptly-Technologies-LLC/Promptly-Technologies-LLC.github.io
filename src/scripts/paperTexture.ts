@@ -138,15 +138,16 @@ void main() {
   float grit = hash12(gl_FragCoord.xy + vec2(0.5));
 
   if (uVariant > 0.5) {
-    // Printed stock overlay: near-white ground for multiply blending over ink and
-    // light trade-dress stock (corner box, barcode, captions) alike.
-    float cloudShade = cloud * 0.08;
-    float weft = along * 0.055 + across * 0.035;
-    float tooth = pulp * 0.024 + fine * 0.02 + grit * 0.012;
-    vec3 cover = vec3(1.0)
-      - vec3(0.95, 1.0, 1.08) * cloudShade
-      - vec3(weft)
-      - vec3(tooth);
+    // Printed stock overlay: matches the newsprint page's clouding, weft, and
+    // tooth weights on a pure white ground for multiply blending over cover and
+    // panel art (without newsprint's stray hairs or wood flecks).
+    vec3 cover = vec3(1.0);
+    cover -= vec3(0.05, 0.046, 0.062) * cloud;
+    cover -= vec3(0.022, 0.02, 0.026) * pulp;
+    cover -= vec3(0.02, 0.018, 0.022) * fine;
+    cover -= vec3(0.03, 0.026, 0.018) * along;
+    cover -= vec3(0.018, 0.016, 0.012) * across;
+    cover -= vec3(0.012) * grit;
     gl_FragColor = vec4(clamp(cover, 0.0, 1.0), 1.0);
     return;
   }

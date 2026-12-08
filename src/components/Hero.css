@@ -43,7 +43,6 @@
   background-repeat: repeat;
   background-size: var(--paper-texture-size);
   mix-blend-mode: multiply;
-  opacity: 0.9;
 }
 
 /* Wide and portrait plates cross over in screen coverage near a 7:8 aspect ratio. */

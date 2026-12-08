@@ -1,11 +1,13 @@
 /**
- * Comic-stock ground for the page.
+ * Comic-stock ground for the page and cover.
  *
- * One fragment shader draws a seamless tile — warm pulp, machine-direction
- * fibers, and a few flecks — and publishes it to `--paper-texture`.
+ * One fragment shader draws two seamless tiles:
+ *  - `--paper-texture`: warm newsprint pulp, fibers, and flecks for the page ground.
+ *  - `--cover-texture`: light-ground clouding and paper weft for multiply
+ *    compositing over printed cover and panel art (including near-white stock).
  *
- * The SVG turbulence in `global.css` paints immediately. This replaces it
- * when WebGL can run. Forced-colors keeps the flat token.
+ * The SVG turbulence fallbacks in `global.css` paint immediately. This replaces
+ * them when WebGL can run. Forced-colors keeps the flat tokens.
  */
 
 const TILE_SIZE = 512;
@@ -19,6 +21,7 @@ void main() {
 
 const FRAGMENT_BODY = `
 uniform vec2 uResolution;
+uniform float uVariant;
 
 float hash12(vec2 p) {
   vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -132,10 +135,25 @@ void main() {
   float fine = noise(uv + vec2(0.08, 0.62), 180.0);
   float along = smoothstep(0.42, 0.82, ridged(uv, vec2(5.0, 28.0)));
   float across = smoothstep(0.55, 0.9, ridged(uv + vec2(0.2, 0.13), vec2(22.0, 7.0)));
+  float grit = hash12(gl_FragCoord.xy + vec2(0.5));
+
+  if (uVariant > 0.5) {
+    // Printed stock overlay: near-white ground for multiply blending over ink and
+    // light trade-dress stock (corner box, barcode, captions) alike.
+    float cloudShade = cloud * 0.08;
+    float weft = along * 0.055 + across * 0.035;
+    float tooth = pulp * 0.024 + fine * 0.02 + grit * 0.012;
+    vec3 cover = vec3(1.0)
+      - vec3(0.95, 1.0, 1.08) * cloudShade
+      - vec3(weft)
+      - vec3(tooth);
+    gl_FragColor = vec4(clamp(cover, 0.0, 1.0), 1.0);
+    return;
+  }
+
   float hairs = fiberLayer(uv, 14.0, 0.28, 0.62, 0.03, 0.07, 0.28);
   float fuzz = fiberLayer(uv + vec2(0.31, 0.17), 24.0, 0.16, 0.42, 0.04, 0.09, 0.0);
   float speck = flecks(uv);
-  float grit = hash12(gl_FragCoord.xy + vec2(0.5));
 
   // Open stock is warm cream; everything else subtracts pulp, fiber, and flecks.
   vec3 grain = vec3(0.988, 0.958, 0.895);
@@ -177,9 +195,10 @@ function compileShader(
 interface PaperGl {
   canvas: HTMLCanvasElement;
   gl: WebGLRenderingContext;
+  variantLocation: WebGLUniformLocation | null;
 }
 
-function renderTile(size: number): PaperGl | null {
+function initPaperGl(size: number): PaperGl | null {
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -226,18 +245,23 @@ function renderTile(size: number): PaperGl | null {
   const resolution = gl.getUniformLocation(program, 'uResolution');
   gl.uniform2f(resolution, size, size);
   gl.viewport(0, 0, size, size);
+
+  return {
+    canvas,
+    gl,
+    variantLocation: gl.getUniformLocation(program, 'uVariant'),
+  };
+}
+
+function renderVariant(paper: PaperGl, variant: number): HTMLCanvasElement | null {
+  const { gl, canvas, variantLocation } = paper;
+  gl.uniform1f(variantLocation, variant);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   gl.finish();
 
-  return { canvas, gl };
-}
-
-function copyTile(paper: PaperGl): HTMLCanvasElement | null {
-  const { gl, canvas } = paper;
   const { width, height } = canvas;
   const pixels = new Uint8Array(width * height * 4);
   gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
-  gl.getExtension('WEBGL_lose_context')?.loseContext();
 
   const copy = document.createElement('canvas');
   copy.width = width;
@@ -255,26 +279,33 @@ function copyTile(paper: PaperGl): HTMLCanvasElement | null {
   return copy;
 }
 
-function publishTile(paper: PaperGl): void {
-  const copy = copyTile(paper);
-  if (!copy) return;
+function publishTile(
+  copy: HTMLCanvasElement,
+  cssVar: '--paper-texture' | '--cover-texture',
+  dataKey: 'paperTextureUrl' | 'coverTextureUrl',
+): void {
   copy.toBlob((blob) => {
     if (!blob) return;
     const root = document.documentElement;
-    const previous = root.dataset.paperTextureUrl;
+    const previous = root.dataset[dataKey];
     if (previous) URL.revokeObjectURL(previous);
     const url = URL.createObjectURL(blob);
-    root.dataset.paperTextureUrl = url;
-    root.style.setProperty('--paper-texture', `url("${url}")`);
+    root.dataset[dataKey] = url;
+    root.style.setProperty(cssVar, `url("${url}")`);
   }, 'image/png');
 }
 
-/** Swap the CSS paper fallback for a shader-drawn tile. */
+/** Swap the CSS paper fallbacks for shader-drawn tiles. */
 export function applyPaperTexture(): void {
   if (window.matchMedia('(forced-colors: active)').matches) return;
 
   window.requestIdleCallback(() => {
-    const paper = renderTile(TILE_SIZE);
-    if (paper) publishTile(paper);
+    const paper = initPaperGl(TILE_SIZE);
+    if (!paper) return;
+    const newsprint = renderVariant(paper, 0);
+    const cover = renderVariant(paper, 1);
+    paper.gl.getExtension('WEBGL_lose_context')?.loseContext();
+    if (newsprint) publishTile(newsprint, '--paper-texture', 'paperTextureUrl');
+    if (cover) publishTile(cover, '--cover-texture', 'coverTextureUrl');
   }, { timeout: 500 });
 }

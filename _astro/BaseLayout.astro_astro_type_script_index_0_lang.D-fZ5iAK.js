@@ -1,10 +1,11 @@
-const h=`
+const w=`
 attribute vec2 aPos;
 void main() {
   gl_Position = vec4(aPos, 0.0, 1.0);
 }
-`,p=`
+`,x=`
 uniform vec2 uResolution;
+uniform float uVariant;
 
 float hash12(vec2 p) {
   vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -118,10 +119,25 @@ void main() {
   float fine = noise(uv + vec2(0.08, 0.62), 180.0);
   float along = smoothstep(0.42, 0.82, ridged(uv, vec2(5.0, 28.0)));
   float across = smoothstep(0.55, 0.9, ridged(uv + vec2(0.2, 0.13), vec2(22.0, 7.0)));
+  float grit = hash12(gl_FragCoord.xy + vec2(0.5));
+
+  if (uVariant > 0.5) {
+    // Printed stock overlay: matches the newsprint page's weft and tooth
+    // weights on a pure white ground for multiply blending over cover and
+    // panel art (without clouding, stray hairs, or wood flecks).
+    vec3 cover = vec3(1.0);
+    cover -= vec3(0.022, 0.02, 0.026) * pulp;
+    cover -= vec3(0.02, 0.018, 0.022) * fine;
+    cover -= vec3(0.03, 0.026, 0.018) * along;
+    cover -= vec3(0.018, 0.016, 0.012) * across;
+    cover -= vec3(0.012) * grit;
+    gl_FragColor = vec4(clamp(cover, 0.0, 1.0), 1.0);
+    return;
+  }
+
   float hairs = fiberLayer(uv, 14.0, 0.28, 0.62, 0.03, 0.07, 0.28);
   float fuzz = fiberLayer(uv + vec2(0.31, 0.17), 24.0, 0.16, 0.42, 0.04, 0.09, 0.0);
   float speck = flecks(uv);
-  float grit = hash12(gl_FragCoord.xy + vec2(0.5));
 
   // Open stock is warm cream; everything else subtracts pulp, fiber, and flecks.
   vec3 grain = vec3(0.988, 0.958, 0.895);
@@ -137,5 +153,5 @@ void main() {
 
   gl_FragColor = vec4(clamp(grain, 0.0, 1.0), 1.0);
 }
-`;function d(t){return`precision ${t} float;
-${p}`}function u(t,r,e){const a=t.createShader(r);return a?(t.shaderSource(a,e),t.compileShader(a),t.getShaderParameter(a,t.COMPILE_STATUS)?a:(console.warn(t.getShaderInfoLog(a)),t.deleteShader(a),null)):null}function g(t){const r=document.createElement("canvas");r.width=t,r.height=t;const e=r.getContext("webgl",{alpha:!1,antialias:!1,depth:!1,stencil:!1,preserveDrawingBuffer:!0,premultipliedAlpha:!1});if(!e)return null;const a=u(e,e.VERTEX_SHADER,h),c=u(e,e.FRAGMENT_SHADER,d("highp"))??u(e,e.FRAGMENT_SHADER,d("mediump"));if(!a||!c)return e.getExtension("WEBGL_lose_context")?.loseContext(),null;const o=e.createProgram();if(!o)return null;if(e.attachShader(o,a),e.attachShader(o,c),e.linkProgram(o),!e.getProgramParameter(o,e.LINK_STATUS))return console.warn(e.getProgramInfoLog(o)),e.getExtension("WEBGL_lose_context")?.loseContext(),null;e.useProgram(o);const l=e.createBuffer();e.bindBuffer(e.ARRAY_BUFFER,l),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),e.STATIC_DRAW);const n=e.getAttribLocation(o,"aPos");e.enableVertexAttribArray(n),e.vertexAttribPointer(n,2,e.FLOAT,!1,0,0);const s=e.getUniformLocation(o,"uResolution");return e.uniform2f(s,t,t),e.viewport(0,0,t,t),e.drawArrays(e.TRIANGLES,0,3),e.finish(),{canvas:r,gl:e}}function m(t){const{gl:r,canvas:e}=t,{width:a,height:c}=e,o=new Uint8Array(a*c*4);r.readPixels(0,0,a,c,r.RGBA,r.UNSIGNED_BYTE,o),r.getExtension("WEBGL_lose_context")?.loseContext();const l=document.createElement("canvas");l.width=a,l.height=c;const n=l.getContext("2d");if(!n)return null;const s=n.createImageData(a,c),f=a*4;for(let i=0;i<c;i++){const v=i*f;s.data.set(o.subarray(v,v+f),(c-1-i)*f)}return n.putImageData(s,0,0),l}function x(t){const r=m(t);r&&r.toBlob(e=>{if(!e)return;const a=document.documentElement,c=a.dataset.paperTextureUrl;c&&URL.revokeObjectURL(c);const o=URL.createObjectURL(e);a.dataset.paperTextureUrl=o,a.style.setProperty("--paper-texture",`url("${o}")`)},"image/png")}function w(){window.matchMedia("(forced-colors: active)").matches||window.requestIdleCallback(()=>{const t=g(512);t&&x(t)},{timeout:500})}w();
+`;function p(t){return`precision ${t} float;
+${x}`}function u(t,r,e){const o=t.createShader(r);return o?(t.shaderSource(o,e),t.compileShader(o),t.getShaderParameter(o,t.COMPILE_STATUS)?o:(console.warn(t.getShaderInfoLog(o)),t.deleteShader(o),null)):null}function b(t){const r=document.createElement("canvas");r.width=t,r.height=t;const e=r.getContext("webgl",{alpha:!1,antialias:!1,depth:!1,stencil:!1,preserveDrawingBuffer:!0,premultipliedAlpha:!1});if(!e)return null;const o=u(e,e.VERTEX_SHADER,w),l=u(e,e.FRAGMENT_SHADER,p("highp"))??u(e,e.FRAGMENT_SHADER,p("mediump"));if(!o||!l)return e.getExtension("WEBGL_lose_context")?.loseContext(),null;const a=e.createProgram();if(!a)return null;if(e.attachShader(a,o),e.attachShader(a,l),e.linkProgram(a),!e.getProgramParameter(a,e.LINK_STATUS))return console.warn(e.getProgramInfoLog(a)),e.getExtension("WEBGL_lose_context")?.loseContext(),null;e.useProgram(a);const c=e.createBuffer();e.bindBuffer(e.ARRAY_BUFFER,c),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),e.STATIC_DRAW);const i=e.getAttribLocation(a,"aPos");e.enableVertexAttribArray(i),e.vertexAttribPointer(i,2,e.FLOAT,!1,0,0);const n=e.getUniformLocation(a,"uResolution");return e.uniform2f(n,t,t),e.viewport(0,0,t,t),{canvas:r,gl:e,variantLocation:e.getUniformLocation(a,"uVariant")}}function g(t,r){const{gl:e,canvas:o,variantLocation:l}=t;e.uniform1f(l,r),e.drawArrays(e.TRIANGLES,0,3),e.finish();const{width:a,height:c}=o,i=new Uint8Array(a*c*4);e.readPixels(0,0,a,c,e.RGBA,e.UNSIGNED_BYTE,i);const n=document.createElement("canvas");n.width=a,n.height=c;const f=n.getContext("2d");if(!f)return null;const d=f.createImageData(a,c),v=a*4;for(let s=0;s<c;s++){const h=s*v;d.data.set(i.subarray(h,h+v),(c-1-s)*v)}return f.putImageData(d,0,0),n}function m(t,r,e){t.toBlob(o=>{if(!o)return;const l=document.documentElement,a=l.dataset[e];a&&URL.revokeObjectURL(a);const c=URL.createObjectURL(o);l.dataset[e]=c,l.style.setProperty(r,`url("${c}")`)},"image/png")}function E(){window.matchMedia("(forced-colors: active)").matches||window.requestIdleCallback(()=>{const t=b(512);if(!t)return;const r=g(t,0),e=g(t,1);t.gl.getExtension("WEBGL_lose_context")?.loseContext(),r&&m(r,"--paper-texture","paperTextureUrl"),e&&m(e,"--cover-texture","coverTextureUrl")},{timeout:500})}E();

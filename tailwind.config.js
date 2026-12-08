@@ -14,12 +14,8 @@ const channels = {
     soft: '75 85 99', // secondary copy, placeholders
     line: '214 209 196', // hairlines and input borders, tinted warm like newsprint
   },
-  /** Newsprint — the page itself and the bands that break it up. */
-  newsprint: {
-    DEFAULT: '255 255 255',
-    shade: '239 236 228', // alternating section ground
-    deep: '207 202 187', // deeper paper, for shaded bands
-  },
+  /** Newsprint — flat white fallback for the page ground and light text on dark/accent fills. */
+  newsprint: '255 255 255',
   /** Cover — full-bleed split-complementary mint-teal cover ground and trade-dress paper. */
   cover: {
     stock: '252 251 247',

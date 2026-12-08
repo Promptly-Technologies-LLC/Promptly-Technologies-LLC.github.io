@@ -33,6 +33,8 @@ const ogImage = props.socialCards[0]?.startsWith('http')
     <meta name="description" content={pageDescription} />
     <meta name="keywords" content={props.keywords.join(', ')} />
     <link rel="icon" href={props.favicon} />
+    <link rel="preload" href="/fonts/bangers-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {path === '/' && <link rel="preload" href="/fonts/allura-latin.woff2" as="font" type="font/woff2" crossorigin />}
     <meta name="robots" content={robotsContent} />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
     {!noindex && <meta property="og:url" content={canonicalUrl} />}

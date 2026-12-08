@@ -21,7 +21,7 @@ To use the contact or subscribe forms, you will need [FormSpree](https://formspr
 ## Comic-book paper design
 
 - A WebGL fragment shader (`src/scripts/paperTexture.ts`) pre-renders the comic-book paper stock once on load into a seamless 512×512 PNG tile that repeats as the page background (with an inline SVG filter fallback in `src/styles/global.css` for first paint).
-- The paper texture starts from a warm cream base tint and subtracts nine procedural layers: clouding (soft tonal unevenness), medium and fine paper tooth (roughness), machine-direction grain and cross-grain weft, cellulose fibers and fuzz, organic flecks and inclusions, and micro-grit.
+- The paper texture starts from a warm cream base tint and subtracts nine procedural layers: clouding (soft tonal unevenness), medium and fine paper tooth (roughness), warped ridged grain and weft (`along` + `across`, which give the sheet its subtle wavy page-wrinkle/rippling feel), cellulose fibers and fuzz, organic flecks and inclusions, and micro-grit.
 - Printing the page or viewing it in OS high-contrast mode (`forced-colors`) disables the paper texture and falls back to a flat white background.
 
 ## Development

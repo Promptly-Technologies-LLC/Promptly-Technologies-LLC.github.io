@@ -36,23 +36,6 @@ import Footer from '../components/Footer.astro';
     align-items: center;
     width: 100%;
     min-height: 100svh;
-    background-color: var(--color-newsprint);
-    background-image:
-      var(--paper-texture, var(--paper-texture-fallback)),
-      radial-gradient(
-        ellipse 80% 50% at 50% -10%,
-        rgb(var(--color-caption-rgb) / 0.35),
-        transparent 55%
-      ),
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--color-caption) 12%, var(--color-newsprint)) 0%,
-        var(--color-newsprint) 40%,
-        var(--color-newsprint-shade) 100%
-      );
-    background-repeat: repeat, no-repeat, no-repeat;
-    background-size: var(--paper-texture-size), auto, auto;
-    background-blend-mode: multiply, normal, normal;
   }
 
   .not-found-section {

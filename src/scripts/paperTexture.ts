@@ -2,9 +2,7 @@
  * Comic-stock ground for the page.
  *
  * One fragment shader draws a seamless tile — warm pulp, machine-direction
- * fibers, and a few flecks — and the tile is multiplied over the flat
- * newsprint tokens. Open paper stays near white in the tile, so the token
- * supplies the stock color and the shader only cuts tooth into it.
+ * fibers, and a few flecks — and publishes it to `--paper-texture`.
  *
  * The SVG turbulence in `global.css` paints immediately. This replaces it
  * when WebGL can run. Forced-colors keeps the flat token.
@@ -139,8 +137,7 @@ void main() {
   float speck = flecks(uv);
   float grit = hash12(gl_FragCoord.xy + vec2(0.5));
 
-  // Open stock is warm; everything else only darkens, so multiply keeps
-  // the lightest paper at this cream and cuts pulp, fiber, and flecks into it.
+  // Open stock is warm cream; everything else subtracts pulp, fiber, and flecks.
   vec3 grain = vec3(0.988, 0.958, 0.895);
   grain -= vec3(0.05, 0.046, 0.062) * cloud;
   grain -= vec3(0.022, 0.02, 0.026) * pulp;
@@ -235,34 +232,6 @@ function renderTile(size: number): PaperGl | null {
   return { canvas, gl };
 }
 
-function alignPaperStock(): void {
-  document.querySelectorAll('.bg-newsprint-shade').forEach((node) => {
-    if (!(node instanceof HTMLElement)) return;
-    const rect = node.getBoundingClientRect();
-    const x = Math.round(rect.left + window.scrollX);
-    const y = Math.round(rect.top + window.scrollY);
-    node.style.backgroundPosition = `${String(-x)}px ${String(-y)}px`;
-  });
-}
-
-let watching = false;
-
-function watchAlignment(): void {
-  if (watching) return;
-  watching = true;
-  window.addEventListener('resize', alignPaperStock, { passive: true });
-  window.addEventListener('load', alignPaperStock, { passive: true });
-  if (document.fonts) {
-    void document.fonts.ready.then(alignPaperStock);
-  }
-  if (typeof ResizeObserver !== 'undefined') {
-    const observer = new ResizeObserver(() => {
-      alignPaperStock();
-    });
-    observer.observe(document.body);
-  }
-}
-
 function copyTile(paper: PaperGl): HTMLCanvasElement | null {
   const { gl, canvas } = paper;
   const { width, height } = canvas;
@@ -297,16 +266,12 @@ function publishTile(paper: PaperGl): void {
     const url = URL.createObjectURL(blob);
     root.dataset.paperTextureUrl = url;
     root.style.setProperty('--paper-texture', `url("${url}")`);
-    alignPaperStock();
   }, 'image/png');
 }
 
 /** Swap the CSS paper fallback for a shader-drawn tile. */
 export function applyPaperTexture(): void {
   if (window.matchMedia('(forced-colors: active)').matches) return;
-
-  watchAlignment();
-  alignPaperStock();
 
   window.requestIdleCallback(() => {
     const paper = renderTile(TILE_SIZE);

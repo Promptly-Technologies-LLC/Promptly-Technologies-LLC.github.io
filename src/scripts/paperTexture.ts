@@ -3,7 +3,7 @@
  *
  * One fragment shader draws two seamless tiles:
  *  - `--paper-texture`: warm newsprint pulp, fibers, and flecks for the page ground.
- *  - `--cover-texture`: light-ground clouding and paper weft for multiply
+ *  - `--cover-texture`: light-ground paper weft and fine tooth for multiply
  *    compositing over printed cover and panel art (including near-white stock).
  *
  * The SVG turbulence fallbacks in `global.css` paint immediately. This replaces
@@ -138,11 +138,10 @@ void main() {
   float grit = hash12(gl_FragCoord.xy + vec2(0.5));
 
   if (uVariant > 0.5) {
-    // Printed stock overlay: matches the newsprint page's clouding, weft, and
-    // tooth weights on a pure white ground for multiply blending over cover and
-    // panel art (without newsprint's stray hairs or wood flecks).
+    // Printed stock overlay: matches the newsprint page's weft and tooth
+    // weights on a pure white ground for multiply blending over cover and
+    // panel art (without clouding, stray hairs, or wood flecks).
     vec3 cover = vec3(1.0);
-    cover -= vec3(0.05, 0.046, 0.062) * cloud;
     cover -= vec3(0.022, 0.02, 0.026) * pulp;
     cover -= vec3(0.02, 0.018, 0.022) * fine;
     cover -= vec3(0.03, 0.026, 0.018) * along;

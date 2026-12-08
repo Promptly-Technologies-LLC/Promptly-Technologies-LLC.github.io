@@ -4,8 +4,8 @@
   <desc>Wide wordmark. Letterforms are Bangers by Vernon Adams, released under the SIL Open Font License 1.1 and converted to paths. The fill is the site halftone magenta screened with halftone red, and the shadow is ink; both are pre-multiplied against the site paper (about #eae3d1 at 90% ink) so they read as newsprint but stay opaque. The outline is unmixed ink, matching the black rules and type on the page.</desc>
   <defs>
     <pattern id="halftone" patternUnits="userSpaceOnUse" width="6.4" height="5.54">
-      <rect width="6.4" height="5.54" fill="#ea17d1"/>
-      <g fill="#ea1715">
+      <rect width="6.4" height="5.54" fill="#f73cdf"/>
+      <g fill="#f52e2e">
         <circle cx="0" cy="2.77" r="0.72"/>
         <circle cx="3.2" cy="2.77" r="0.72"/>
         <circle cx="1.6" cy="0" r="0.72"/>

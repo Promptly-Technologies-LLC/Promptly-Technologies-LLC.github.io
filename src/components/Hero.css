@@ -30,6 +30,21 @@
   background-position: 0 0, 4.5px 4.5px;
 }
 
+/* Paper stock clouding and weft blended over the entire printed cover (ground,
+   Ben-Day screen, illustration, wordmark, and trade dress), sitting just beneath
+   the applied gold foil socials sticker (.bottom-container at z-40). */
+.hero-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  background-image: var(--cover-texture, var(--cover-texture-fallback));
+  background-repeat: repeat;
+  background-size: var(--paper-texture-size);
+  mix-blend-mode: multiply;
+}
+
 /* Wide and portrait plates cross over in screen coverage near a 7:8 aspect ratio. */
 @media (max-aspect-ratio: 7 / 8) {
   .hero-container {
@@ -234,9 +249,10 @@
   }
 }
 
-/* On the first viewport, anchored to the cover's right edge to balance the flush left barcode. */
+/* On the first viewport, anchored to the cover's right edge to balance the flush left barcode.
+   Rests above the cover paper-grain overlay like an applied gold foil sticker. */
 .bottom-container {
-  @apply absolute inset-x-0 bottom-0 z-10;
+  @apply absolute inset-x-0 bottom-0 z-40;
 }
 
 .bottom-column {
@@ -322,7 +338,8 @@
     background-image: none;
   }
 
-  .hero-container::before {
+  .hero-container::before,
+  .hero-container::after {
     display: none;
   }
 }

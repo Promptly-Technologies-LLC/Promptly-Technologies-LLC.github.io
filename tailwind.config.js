@@ -19,8 +19,8 @@ const channels = {
   /** Cover — full-bleed split-complementary mint-teal cover ground and trade-dress paper. */
   cover: {
     stock: '252 251 247',
-    mint: '148 206 192',
-    mintDeep: '108 176 164',
+    mint: '168 220 207',
+    mintDeep: '126 192 180',
     spotlight: '254 244 204',
   },
   /** Gold — the hero seal's foil. Highlight is the sheen, shadow is the stamped groove. */

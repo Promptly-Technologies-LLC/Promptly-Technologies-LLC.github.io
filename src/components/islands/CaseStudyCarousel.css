@@ -1,0 +1,96 @@
+/* CaseStudyCarousel.css */
+.case-carousel {
+  @apply mx-auto px-4 pt-2;
+}
+
+.case-carousel-controls {
+  @apply mb-4 flex flex-wrap items-center justify-between gap-3;
+}
+
+.case-carousel-tabs {
+  @apply flex flex-wrap items-center justify-center gap-2;
+}
+
+.case-tab {
+  font-family: var(--font-display);
+  @apply cursor-pointer px-4 py-1.5 text-lg tracking-wide;
+  background-color: var(--color-cover-stock);
+  color: var(--color-ink);
+  border: var(--panel-border) solid var(--color-ink);
+  box-shadow: var(--pop-shadow);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.case-tab:hover {
+  background-color: var(--color-cover-spotlight);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--panel-shadow);
+}
+
+.case-tab.is-active {
+  background-color: var(--color-caption);
+  color: var(--color-ink);
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+
+.case-tab:focus-visible,
+.case-nav-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.case-carousel-pager {
+  @apply flex items-center gap-2;
+}
+
+.case-nav-btn {
+  font-family: var(--font-display);
+  @apply cursor-pointer px-3 py-1.5 text-base tracking-wide;
+  background-color: var(--color-accent);
+  color: var(--color-newsprint);
+  border: var(--panel-border) solid var(--color-ink);
+  box-shadow: var(--pop-shadow);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.case-nav-btn:hover {
+  background-color: var(--color-accent-dark);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--panel-shadow);
+}
+
+.case-nav-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+
+.case-counter {
+  font-family: var(--font-display);
+  @apply px-2 text-lg tracking-wider text-ink;
+}
+
+.case-grid {
+  @apply grid grid-cols-1 gap-4 md:grid-cols-12;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-tab,
+  .case-nav-btn {
+    transition: none;
+  }
+
+  .case-tab:hover,
+  .case-tab.is-active,
+  .case-nav-btn:hover,
+  .case-nav-btn:active {
+    transform: none;
+  }
+}

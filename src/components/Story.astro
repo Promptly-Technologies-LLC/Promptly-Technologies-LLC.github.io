@@ -2,7 +2,124 @@
 import ThreePanelBlock from './ThreePanelBlock.astro';
 import TwoOverWideBlock from './TwoOverWideBlock.astro';
 import TwoPlusAccentBlock from './TwoPlusAccentBlock.astro';
+import CaseStudyCarousel, { type CaseStudyBeat } from './islands/CaseStudyCarousel';
 import type { ComicPanelProps } from '../types/comicpanel';
+
+const act2Beats: CaseStudyBeat[] = [
+  {
+    id: 'sovtech',
+    tabLabel: '1. SovTech · Climate Finance',
+    title: 'SovTech & Climate Finance',
+    layout: 'accent-bottom-right',
+    panels: [
+      {
+        text: "We're helping heroes with financial superpowers fight global climate change.",
+        backgroundImage: '/images/story/act2-b2-p1-superpowers.webp',
+        altText: 'A caped figure in a tailored charcoal-and-teal suit stands atop a brass globe pedestal holding a glowing golden ledger and raising a balance scale like a shield',
+        horizontalPosition: 'left',
+        verticalPosition: 'top',
+      },
+      {
+        text: "We're building SovTech, a tool ecosystem to help struggling governments overcome their worst foes: floods, drought...",
+        backgroundImage: '/images/story/act2-b2-p2-nature.webp',
+        altText: 'A towering wall of dark floodwater on the left and swirling desert dust storms with cracked earth on the right press in on a small stone civic building',
+        horizontalPosition: 'left',
+        verticalPosition: 'top',
+      },
+      {
+        text: '...and Microsoft Excel.',
+        backgroundImage: '/images/story/act2-b2-p3-excel.webp',
+        altText: 'A kaiju-sized monster built from glowing green spreadsheet cells, formula tentacles, and #REF! and #DIV/0! error bubbles looms over a terrified bureaucrat at a desk',
+        horizontalPosition: 'left',
+        verticalPosition: 'top',
+      },
+      {
+        text: 'We spent a year building a system that extracts logic from Excel and turns it into safe, readable code. And published a <a href="https://teal-insights.github.io/py-lic-dsf-whitepaper/whitepaper.html" target="_blank" rel="noopener noreferrer">whitepaper</a>.',
+        backgroundImage: '/images/story/act2-b2-p4-gear.webp',
+        altText: 'The Quartermaster hands a sleek modular toolkit to a relieved bureaucrat while chaotic green spreadsheet cells stack neatly into pink-and-teal building blocks',
+        variant: 'unbounded',
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        objectPosition: 'center bottom',
+      },
+    ],
+  },
+  {
+    id: 'formettle',
+    tabLabel: '2. Formettle · Observable ETL',
+    title: 'Formettle & Observable ETL',
+    layout: 'accent-bottom-left',
+    panels: [
+      {
+        text: "It's not glamorous. One of our clients runs surveys.",
+        backgroundImage: '/images/story/act2-b1-p1-surveys.webp',
+        altText: 'A rain-soaked survey worker holding a dripping clipboard hands a soggy paper survey to a hurried commuter under an umbrella',
+        horizontalPosition: 'left',
+        verticalPosition: 'top',
+      },
+      {
+        text: "If they poll a thousand Gothamites, they've gotta make sure that data gets moved and shaped and read correctly so that resources get sent to the right place.",
+        backgroundImage: '/images/story/act2-b1-p2-bottleneck.webp',
+        altText: 'A towering, precarious mountain of clipboards, sticky notes, and leaning filing cabinets looms over a tiny delivery truck and alarmed driver',
+        horizontalPosition: 'left',
+        verticalPosition: 'top',
+      },
+      {
+        text: 'We built Formettle,<br/>a platform for<br/>observable ETL.',
+        backgroundImage: '/images/story/act2-b1-p3-crane.webp',
+        altText: 'A heavy-duty crane pulley hoists a 3D Extract, Transform, Load chevron block steadied by PDF and Excel workers over a pink-to-teal paint splash',
+        variant: 'unbounded',
+        horizontalPosition: 'left',
+        verticalPosition: 'top',
+      },
+      {
+        text: "(That's 'extract, transform, and load.')",
+        backgroundImage: '/images/story/act2-b1-p4-payoff.webp',
+        altText: 'The Quartermaster smiles inside a bright loading bay, inspecting neat pink-and-teal stenciled data crates gliding down a conveyor into a delivery truck',
+        horizontalPosition: 'left',
+        verticalPosition: 'top',
+      },
+    ],
+  },
+  {
+    id: 'troy',
+    tabLabel: '3. Troy, NY · Local Heroes',
+    title: 'Troy, NY & Local Heroes',
+    layout: 'accent-bottom-right',
+    panels: [
+      {
+        text: 'We work for small-time heroes, too.',
+        backgroundImage: '/images/story/act2-b3-p1-troy.webp',
+        altText: 'A warm sunlit street-level view of historic downtown Troy, New York brownstones and brick storefronts leading down to the Hudson River and vertical-lift bridge',
+        horizontalPosition: 'left',
+        verticalPosition: 'top',
+      },
+      {
+        text: "Here in Troy, New York, a million minor capes do heroic acts you won't see on a screen.",
+        backgroundImage: '/images/story/act2-b3-p2-vignettes.webp',
+        altText: 'A three-part vignette showing a mentor guiding a student at a laptop, a local founder pitching over coffee in a trailing pink scarf, and neighbors stringing lights for a block event',
+        horizontalPosition: 'left',
+        verticalPosition: 'top',
+      },
+      {
+        text: 'We partner with CanCode, 1 Million Cups, OpenHub, and 518 Codes...',
+        backgroundImage: '/images/story/act2-b3-p3-league.webp',
+        altText: 'Four diverse hands clink steaming coffee mugs and place colorful interlocking puzzle pieces onto a shared map of the Capital Region on a round wooden table',
+        horizontalPosition: 'left',
+        verticalPosition: 'top',
+      },
+      {
+        text: "...and we'll partner with you, too.",
+        backgroundImage: '/images/story/act2-b3-p4-openseat.webp',
+        altText: 'The Quartermaster smiles directly at the viewer while pulling out an empty wooden café chair beside a steaming coffee mug, framed by a pink-to-teal watercolor splash',
+        variant: 'unbounded',
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        objectPosition: 'center bottom',
+      },
+    ],
+  },
+];
 ---
 
 <section class="relative flex flex-col w-full items-center" id="story">
@@ -55,6 +172,12 @@ import type { ComicPanelProps } from '../types/comicpanel';
       },
     ] satisfies ComicPanelProps[]}
   />
+
+  <div class="headercontainer pt-14">
+    <h2 class="pb-4">How Promptly Helps Heroes Solve Problems</h2>
+  </div>
+
+  <CaseStudyCarousel client:load widthClass="w-full xl:w-3/4" beats={act2Beats} />
 
   <div class="headercontainer pt-14">
     <h2 class="pb-4">Heroic Knowledge Infrastructure</h2>

@@ -11,7 +11,7 @@ interface Props {
 
 const {
   panels,
-  widthClass = 'w-auto',
+  widthClass = 'w-full',
   heightClass = 'h-auto',
   orientation = 'right',
 } = Astro.props;
@@ -21,31 +21,31 @@ const {
   class:list={[
     widthClass,
     heightClass,
-    'md:max-h-screen mx-auto grid gap-4 px-4 pt-4 grid-cols-1 md:grid-cols-4 md:grid-rows-2',
+    'mx-auto grid gap-4 px-4 pt-4 grid-cols-1 md:grid-cols-12 md:grid-rows-2',
   ]}
 >
   {
     orientation === 'left' ? (
       <>
-        <div class="w-full md:col-start-1 md:col-span-2 md:row-span-2">
+        <div class="w-full aspect-[3/4] md:aspect-auto md:h-full md:col-start-1 md:col-span-5 md:row-span-2">
           <ComicPanel {...panels[0]} />
         </div>
-        <div class="w-full md:col-span-2 md:col-start-3">
+        <div class="w-full aspect-[16/9] md:col-start-6 md:col-span-7 md:row-start-1">
           <ComicPanel {...panels[1]} />
         </div>
-        <div class="w-full md:col-span-2 md:col-start-3">
+        <div class="w-full aspect-[16/9] md:col-start-6 md:col-span-7 md:row-start-2">
           <ComicPanel {...panels[2]} />
         </div>
       </>
     ) : (
       <>
-        <div class="w-full md:col-span-2 md:row-span-1">
+        <div class="w-full aspect-[16/9] md:col-start-1 md:col-span-7 md:row-start-1">
           <ComicPanel {...panels[0]} />
         </div>
-        <div class="w-full md:col-span-2 md:row-start-2">
+        <div class="w-full aspect-[16/9] md:col-start-1 md:col-span-7 md:row-start-2">
           <ComicPanel {...panels[1]} />
         </div>
-        <div class="w-full md:col-start-3 md:col-span-2 md:row-span-2">
+        <div class="w-full aspect-[3/4] md:aspect-auto md:h-full md:col-start-8 md:col-span-5 md:row-start-1 md:row-span-2">
           <ComicPanel {...panels[2]} />
         </div>
       </>

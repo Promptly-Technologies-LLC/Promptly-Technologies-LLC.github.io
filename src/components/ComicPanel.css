@@ -10,7 +10,14 @@
   overflow: hidden;
 }
 
-/* Paper stock clouding and weft blended over printed panel art and captions. */
+/* Unbounded accent panels float borderless directly on the warm newsprint page stock. */
+.comic-panel-container.is-unbounded {
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+
+/* Paper stock weft blended over printed bounded panel art and captions. */
 .comic-panel-container::after {
   content: '';
   position: absolute;
@@ -23,9 +30,17 @@
   mix-blend-mode: multiply;
 }
 
+.comic-panel-container.is-unbounded::after {
+  display: none;
+}
+
 @media print, (forced-colors: active) {
   .comic-panel-container::after {
     display: none;
+  }
+
+  .comic-panel-container.is-unbounded .comic-panel-image {
+    mix-blend-mode: normal;
   }
 }
 
@@ -37,28 +52,33 @@
   z-index: 0;
 }
 
+.comic-panel-container.is-unbounded .comic-panel-image {
+  object-fit: contain;
+}
+
 .narration-container {
   position: absolute;
-  z-index: 3;
-  padding: 2%;
-  width: 85%;
+  z-index: 5;
+  padding: 0.45rem;
+  width: fit-content;
+  max-width: min(88%, 26rem);
 }
 
 /* Horizontal Positions */
 .narration-container.h-left {
-  left: 2%;
-  max-width: 60%;
+  left: 1.5%;
+  max-width: min(74%, 24rem);
 }
 
 .narration-container.h-right {
-  right: 2%;
-  max-width: 60%;
+  right: 1.5%;
+  max-width: min(74%, 24rem);
 }
 
-@media only screen and (max-width: 300px) {
+@media only screen and (max-width: 640px) {
   .narration-container.h-left,
   .narration-container.h-right {
-    max-width: none;
+    max-width: min(72%, 18rem);
   }
 }
 
@@ -69,11 +89,11 @@
 
 /* Vertical Positions */
 .narration-container.v-top {
-  top: 2%;
+  top: 1.5%;
 }
 
 .narration-container.v-bottom {
-  bottom: 2%;
+  bottom: 1.5%;
 }
 
 .narration-container.v-center {

@@ -1,38 +1,25 @@
 /* Hero.css */
-/* Full-bleed comic cover: split-complementary mint-teal ground, static Ben-Day dot screen,
-   flush trade dress (top-left issue corner box + lower-left Code 128B barcode). */
+/* Full-bleed comic cover: painted Troy skyline art over twilight fallback ground,
+   paper-weft multiply overlay, and flush trade dress (top-left issue corner box +
+   lower-left Code 128B barcode). */
 .hero-container {
   @apply relative flex max-w-full items-start justify-center overflow-hidden;
   height: 100svh;
   container-type: size;
   --hero-aspect: var(--hero-aspect-wide);
   --hero-frame-width: min(100cqw, calc(100cqh * var(--hero-aspect)));
-  background-color: var(--color-cover-mint);
+  --hero-title-width: min(var(--hero-frame-width), calc(100cqh * 1.12));
+  background-color: var(--color-cover-sky);
   background-image: linear-gradient(
     180deg,
-    var(--color-cover-mint) 0%,
-    var(--color-cover-mint) 32%,
-    var(--color-cover-mintDeep) 100%
+    var(--color-cover-sky) 0%,
+    var(--color-cover-skyDeep) 100%
   );
 }
 
-/* Subtle static Ben-Day halftone screen across the cover ground. */
-.hero-container::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle, rgb(var(--color-ink-rgb) / 0.055) 1.25px, transparent 1.4px),
-    radial-gradient(circle, rgb(var(--color-ink-rgb) / 0.055) 1.25px, transparent 1.4px);
-  background-size: 9px 9px;
-  background-position: 0 0, 4.5px 4.5px;
-}
-
-/* Paper stock clouding and weft blended over the entire printed cover (ground,
-   Ben-Day screen, illustration, wordmark, and trade dress), sitting just beneath
-   the applied gold foil socials sticker (.bottom-container at z-40). */
+/* Paper stock weft blended over the entire printed cover (illustration, wordmark,
+   and trade dress), sitting just beneath the applied gold foil socials sticker
+   (.bottom-container at z-40). */
 .hero-container::after {
   content: '';
   position: absolute;
@@ -45,30 +32,51 @@
   mix-blend-mode: multiply;
 }
 
-/* Wide and portrait plates cross over in screen coverage near a 7:8 aspect ratio. */
-@media (max-aspect-ratio: 7 / 8) {
+/* Wide (16:9) and portrait (2:3) plates cross over near a 1:1 aspect ratio. */
+@media (max-aspect-ratio: 1 / 1) {
   .hero-container {
     --hero-aspect: var(--hero-aspect-narrow);
+    --hero-title-width: min(74cqw, calc(100cqh * 0.36));
   }
 }
 
-/* Largest box of the artwork's aspect that fits the hero. */
+/* Full-bleed artwork filling the cover viewport. */
 .hero-frame {
-  @apply relative shrink-0;
+  position: absolute;
+  inset: 0;
   z-index: 1;
-  width: var(--hero-frame-width);
-  aspect-ratio: var(--hero-aspect);
+  width: 100%;
+  height: 100%;
+}
+
+/* Soft top vignette keeps the twilight cover navigation effortless to read. */
+.hero-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgb(var(--color-ink-rgb) / 0.42) 0%,
+    rgb(var(--color-ink-rgb) / 0.14) 14%,
+    transparent 30%
+  );
 }
 
 .hero-picture {
   @apply block h-full w-full;
 }
 
-/* Opaque blending keeps concrete blocks, white shirts, and marker backsplash
-   crisp against the saturated cover ground. */
 .hero-image {
-  @apply z-0 h-full w-full object-contain object-top;
+  @apply z-0 block h-full w-full object-cover;
+  object-position: center 35%;
   mix-blend-mode: normal;
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .hero-image {
+    object-position: center 12%;
+  }
 }
 
 .top-content-wrapper {
@@ -89,9 +97,9 @@
 
 .comic-title {
   @apply z-20 flex items-center justify-center;
-  width: var(--hero-frame-width);
+  width: var(--hero-title-width);
   min-width: 0;
-  padding-inline: calc(var(--hero-frame-width) * 0.045);
+  padding-inline: calc(var(--hero-title-width) * 0.045);
 }
 
 /* Pair the stacked two-line wordmark with the portrait plate and the wide wordmark with the wide plate. */
@@ -103,30 +111,13 @@
   display: block;
 }
 
-@media (max-aspect-ratio: 7 / 8) {
+@media (max-aspect-ratio: 1 / 1) {
   .comic-wordmark-stacked {
     display: block;
   }
 
   .comic-wordmark-wide {
     display: none;
-  }
-}
-
-/* Landscape: the wordmark goes behind the crane via xor knockout mask. */
-@media (orientation: landscape) {
-  .comic-title {
-    --cover-nav-offset: 2.75rem;
-    -webkit-mask-image: var(--hero-plate), linear-gradient(black, black);
-    mask-image: var(--hero-plate), linear-gradient(black, black);
-    -webkit-mask-size: var(--hero-frame-width) calc(var(--hero-frame-width) / var(--hero-aspect)), 100% 100%;
-    mask-size: var(--hero-frame-width) calc(var(--hero-frame-width) / var(--hero-aspect)), 100% 100%;
-    -webkit-mask-position: center calc(-1 * var(--cover-nav-offset)), center;
-    mask-position: center calc(-1 * var(--cover-nav-offset)), center;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-composite: xor;
-    mask-composite: xor;
   }
 }
 
@@ -262,45 +253,52 @@
   padding-inline: clamp(0.75rem, 1.8vw, 1.5rem);
 }
 
-/* Tucked into the open wedge under the rising right end of the wordmark. */
+/* Comic cover deck locked to the -4.5deg slant of the wordmark in the open sky wedge. */
 .hero-script {
-  @apply z-10 m-0 flex flex-col items-end py-0 text-right font-script text-ink;
-  width: var(--hero-frame-width);
-  margin-top: calc(var(--hero-frame-width) * -0.055);
-  padding-left: calc(var(--hero-frame-width) * 0.44);
-  padding-right: calc(var(--hero-frame-width) * 0.045);
-  font-size: clamp(1.4rem, calc(var(--hero-frame-width) * 0.041), 4.4rem);
-  line-height: 0.96;
+  @apply z-20 m-0 flex flex-col items-end py-0 text-right font-display;
+  color: var(--color-cover-spotlight);
+  letter-spacing: 0.05em;
+  -webkit-text-stroke: 0.085em var(--color-ink);
+  paint-order: stroke fill;
+  text-shadow:
+    3px 3px 0 var(--color-ink),
+    0 4px 12px rgb(var(--color-ink-rgb) / 0.75);
+  width: var(--hero-title-width);
+  margin-top: calc(var(--hero-title-width) * -0.044);
+  padding-left: calc(var(--hero-title-width) * 0.44);
+  padding-right: calc(var(--hero-title-width) * 0.045);
+  font-size: clamp(1.25rem, calc(var(--hero-title-width) * 0.032), 2.55rem);
+  line-height: 1.08;
+  transform: rotate(-4.5deg);
+  transform-origin: right top;
 }
 
 .hero-script-line {
   display: block;
 }
 
-@media (max-aspect-ratio: 7 / 8) {
+@media (max-aspect-ratio: 1 / 1) {
   .hero-script {
-    margin-top: calc(var(--hero-frame-width) * -0.012);
-    padding-left: calc(var(--hero-frame-width) * 0.59);
-    font-size: clamp(1.35rem, calc(var(--hero-frame-width) * 0.068), 3.4rem);
-    line-height: 0.98;
+    width: min(94cqw, calc(100cqh * 0.72));
+    margin-top: calc(var(--hero-title-width) * -0.025);
+    padding-left: 52%;
+    padding-right: 0.75rem;
+    font-size: clamp(1.15rem, calc(var(--hero-title-width) * 0.064), 1.95rem);
+    line-height: 1.1;
   }
 }
 
-/* Tall phones expose open cover below the portrait plate's workers. */
-@container (max-aspect-ratio: 100 / 214) {
+/* Narrow portrait phones: center the angled cover deck cleanly in the twilight sky above the halo. */
+@media (max-aspect-ratio: 1 / 1) and (max-width: 539px) {
   .hero-script {
-    position: absolute;
-    top: calc(
-      (var(--hero-frame-width) / var(--hero-aspect) * 0.895 + (100cqh - 7.5rem)) / 2
-    );
-    left: 50%;
-    transform: translate(-50%, -50%);
+    width: 100%;
     align-items: center;
-    margin-top: 0;
-    padding-inline: calc(var(--hero-frame-width) * 0.045);
     text-align: center;
-    font-size: clamp(1.75rem, calc(var(--hero-frame-width) * 0.082), 2.75rem);
-    line-height: 1.02;
+    margin-top: 0.1rem;
+    padding-inline: 1rem;
+    font-size: clamp(1.1rem, 4.8cqw, 1.5rem);
+    line-height: 1.1;
+    transform-origin: center top;
   }
 }
 
@@ -338,7 +336,7 @@
     background-image: none;
   }
 
-  .hero-container::before,
+  .hero-frame::after,
   .hero-container::after {
     display: none;
   }

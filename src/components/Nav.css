@@ -14,7 +14,7 @@
   }
 }
 
-@media (min-width: 768px) and (max-aspect-ratio: 7 / 8) {
+@media (min-width: 768px) and (max-aspect-ratio: 1 / 1) {
   .cover-nav {
     width: 100%;
     padding-inline: 0.75rem;
@@ -35,10 +35,21 @@
   justify-content: flex-end;
 }
 
-.cover-nav-link {
+.hero-container .cover-nav-link {
   padding: 0.25rem 1rem;
   font-family: var(--font-display);
-  color: var(--color-ink);
+  color: var(--color-cover-stock);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  text-shadow:
+    2px 2px 0 var(--color-ink),
+    0 0 8px rgb(var(--color-ink-rgb) / 0.7);
+}
+
+.hero-container .cover-nav-link:hover,
+.hero-container .cover-nav-link:focus-visible {
+  color: var(--color-cover-spotlight);
+  text-decoration: underline;
 }
 
 /* In-page section links drop out on small screens so the row stays one line.

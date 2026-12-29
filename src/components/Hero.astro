@@ -83,16 +83,16 @@ const plateSrcset = (plate: Plate, ext: string) =>
 const plateAspect = (plate: Plate) =>
   webpAspect(`${plate.src}-${plate.widths[plate.widths.length - 1]}.webp`);
 
-/** Wide and portrait plates cross over in screen coverage near a 7:8 aspect ratio. */
-const portraitQuery = '(max-aspect-ratio: 7 / 8)';
+/** Wide (16:9) and portrait (2:3) plates cross over near a 1:1 aspect ratio. */
+const portraitQuery = '(max-aspect-ratio: 1 / 1)';
 const wide: Plate = hero;
 const narrow: Plate = hero.mobile;
 const wideAspect = plateAspect(wide);
 const narrowAspect = plateAspect(narrow);
-/** The break wraps the slogan on the right of the crane. */
+/** The break wraps the slogan in the open sky wedge under the wordmark. */
 const sloganLines = hero.script.split(/<br\s*\/?>/i).map((line) => line.trim()).filter(Boolean);
-/** The frame is the largest box of this aspect that fits the viewport. */
-const framed = (aspect: number) => `min(100vw, calc(100svh * ${aspect}))`;
+/** Full-bleed cover art scales to the larger of viewport width and height × aspect. */
+const coverSizes = (aspect: number) => `max(100vw, calc(100svh * ${aspect}))`;
 
 /**
  * Hidden easter-egg message encoded as a real, scannable Code 128B barcode.
@@ -150,7 +150,7 @@ const { bars: barcodeBars, totalWidth: barcodeWidth } = encodeCode128B(BARCODE_E
 <section
   id="hero"
   class="hero-container"
-  style={`--hero-aspect-wide: ${wideAspect}; --hero-aspect-narrow: ${narrowAspect}; --hero-plate: url("/${wide.src}-${wide.widths[wide.widths.length - 1]}.webp")`}
+  style={`--hero-aspect-wide: ${wideAspect}; --hero-aspect-narrow: ${narrowAspect}`}
 >
   <div class="cover-corner-box" aria-hidden="true">
     <span class="cover-corner-brand">PROMPTLY</span>
@@ -172,10 +172,10 @@ const { bars: barcodeBars, totalWidth: barcodeWidth } = encodeCode128B(BARCODE_E
 
   <div class="hero-frame">
     <picture class="hero-picture">
-      <source type="image/avif" media={portraitQuery} srcset={plateSrcset(narrow, 'avif')} sizes={framed(narrowAspect)} />
-      <source type="image/webp" media={portraitQuery} srcset={plateSrcset(narrow, 'webp')} sizes={framed(narrowAspect)} />
-      <source type="image/avif" srcset={plateSrcset(wide, 'avif')} sizes={framed(wideAspect)} />
-      <source type="image/webp" srcset={plateSrcset(wide, 'webp')} sizes={framed(wideAspect)} />
+      <source type="image/avif" media={portraitQuery} srcset={plateSrcset(narrow, 'avif')} sizes={coverSizes(narrowAspect)} />
+      <source type="image/webp" media={portraitQuery} srcset={plateSrcset(narrow, 'webp')} sizes={coverSizes(narrowAspect)} />
+      <source type="image/avif" srcset={plateSrcset(wide, 'avif')} sizes={coverSizes(wideAspect)} />
+      <source type="image/webp" srcset={plateSrcset(wide, 'webp')} sizes={coverSizes(wideAspect)} />
       <img class="hero-image" src={`/${wide.src}-${wide.widths[1]}.webp`} alt={hero.alt} />
     </picture>
   </div>
@@ -221,17 +221,3 @@ const { bars: barcodeBars, totalWidth: barcodeWidth } = encodeCode128B(BARCODE_E
     </div>
   </div>
 </section>
-
-<script>
-  const nav = document.querySelector('#hero .cover-nav');
-  const title = document.querySelector('#hero .comic-title');
-  if (nav instanceof HTMLElement && title instanceof HTMLElement) {
-    const alignCoverTitle = () => {
-      title.style.setProperty('--cover-nav-offset', `${nav.offsetHeight}px`);
-    };
-    alignCoverTitle();
-    if (typeof ResizeObserver !== 'undefined') {
-      new ResizeObserver(alignCoverTitle).observe(nav);
-    }
-  }
-</script>

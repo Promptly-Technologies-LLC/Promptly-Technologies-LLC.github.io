@@ -16,11 +16,11 @@ const channels = {
   },
   /** Newsprint — flat white fallback for the page ground and light text on dark/accent fills. */
   newsprint: '255 255 255',
-  /** Cover — full-bleed split-complementary mint-teal cover ground and trade-dress paper. */
+  /** Cover — twilight sky ground fallback behind full-bleed cover art and trade-dress paper. */
   cover: {
     stock: '252 251 247',
-    mint: '168 220 207',
-    mintDeep: '126 192 180',
+    sky: '46 82 101',
+    skyDeep: '25 46 58',
     spotlight: '254 244 204',
   },
   /** Gold — the hero seal's foil. Highlight is the sheen, shadow is the stamped groove. */

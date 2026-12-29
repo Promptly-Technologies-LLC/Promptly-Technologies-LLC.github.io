@@ -1,6 +1,6 @@
 ---
 import ThreePanelBlock from './ThreePanelBlock.astro';
-import FourPanelBlock from './FourPanelBlock.astro';
+import TwoOverWideBlock from './TwoOverWideBlock.astro';
 import TwoPlusAccentBlock from './TwoPlusAccentBlock.astro';
 import type { ComicPanelProps } from '../types/comicpanel';
 ---
@@ -41,13 +41,15 @@ import type { ComicPanelProps } from '../types/comicpanel';
         narrations: [
           {
             text: 'They do routing, logistics, information sharing, coordination, and security.',
-            horizontalPosition: 'left',
-            verticalPosition: 'top',
+            horizontalPosition: 'center',
+            verticalPosition: 'bottom',
+            align: 'left',
           },
           {
             text: "That's where we come in.",
-            horizontalPosition: 'right',
+            horizontalPosition: 'center',
             verticalPosition: 'bottom',
+            align: 'right',
           },
         ],
       },
@@ -58,7 +60,7 @@ import type { ComicPanelProps } from '../types/comicpanel';
     <h2 class="pb-4">Heroic Knowledge Infrastructure</h2>
   </div>
 
-  <FourPanelBlock
+  <TwoOverWideBlock
     widthClass="w-full xl:w-3/4"
     panels={[
       {
@@ -75,21 +77,24 @@ import type { ComicPanelProps } from '../types/comicpanel';
         variant: 'unbounded',
         horizontalPosition: 'center',
         verticalPosition: 'top',
+        objectPosition: 'center bottom',
       },
       {
-        text: 'Most of our funding comes through clients from philanthropic sources.',
-        backgroundImage: '/images/story/act3-b1-p3-philanthropic.webp',
-        altText: 'A transparent glass-and-timber waterwheel channels shimmering teal-and-pink water to power a warmly lit brick library, health clinic, and community center below',
-        horizontalPosition: 'left',
-        verticalPosition: 'top',
-      },
-      {
-        text: "We're focused on putting data into service for community-building and human good.",
         backgroundImage: '/images/story/act3-b1-p4-humangood.webp',
         altText: 'A sunlit historic brick town square bustling with neighbors, cyclists, and farmers-market stalls, while a faint pink-and-teal intelligence layer glows quietly between the cobblestones',
-        horizontalPosition: 'left',
-        verticalPosition: 'top',
         objectPosition: 'center 60%',
+        narrations: [
+          {
+            text: 'Most of our funding comes through clients from philanthropic sources.',
+            horizontalPosition: 'left',
+            verticalPosition: 'top',
+          },
+          {
+            text: "We're focused on putting data into service for community-building and human good.",
+            horizontalPosition: 'right',
+            verticalPosition: 'bottom',
+          },
+        ],
       },
     ] satisfies ComicPanelProps[]}
   />

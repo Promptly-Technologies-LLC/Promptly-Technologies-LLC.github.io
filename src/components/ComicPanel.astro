@@ -18,6 +18,25 @@ const {
 
 const captions: ComicNarrationPlacement[] =
   narrations ?? (text ? [{ text, verticalPosition, horizontalPosition }] : []);
+
+/** Group captions sharing the same anchor corner so they stack cleanly without overlapping. */
+interface CaptionGroup {
+  v: 'top' | 'center' | 'bottom';
+  h: 'left' | 'center' | 'right';
+  items: ComicNarrationPlacement[];
+}
+
+const groups: CaptionGroup[] = [];
+for (const caption of captions) {
+  const v = caption.verticalPosition ?? 'center';
+  const h = caption.horizontalPosition ?? 'center';
+  const existing = groups.find((g) => g.v === v && g.h === h);
+  if (existing) {
+    existing.items.push(caption);
+  } else {
+    groups.push({ v, h, items: [caption] });
+  }
+}
 ---
 
 <div
@@ -33,12 +52,21 @@ const captions: ComicNarrationPlacement[] =
     style={objectPosition ? `object-position: ${objectPosition}` : undefined}
   />
   {
-    captions.map((caption) => (
-      <span
-        class={`narration-container v-${caption.verticalPosition ?? 'center'} h-${caption.horizontalPosition ?? 'center'}`}
+    groups.map((group) => (
+      <div
+        class:list={[
+          'narration-container',
+          `v-${group.v}`,
+          `h-${group.h}`,
+          { 'is-stack': group.items.length > 1 },
+        ]}
       >
-        <ComicNarration text={caption.text} />
-      </span>
+        {group.items.map((caption) => (
+          <span class:list={['narration-item', caption.align ? `align-${caption.align}` : undefined]}>
+            <ComicNarration text={caption.text} />
+          </span>
+        ))}
+      </div>
     ))
   }
 </div>

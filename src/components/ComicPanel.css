@@ -38,10 +38,6 @@
   .comic-panel-container::after {
     display: none;
   }
-
-  .comic-panel-container.is-unbounded .comic-panel-image {
-    mix-blend-mode: normal;
-  }
 }
 
 .comic-panel-image {
@@ -56,12 +52,47 @@
   object-fit: contain;
 }
 
+.comic-panel-container.is-unbounded .narration-container.h-center {
+  width: max-content;
+  max-width: 96%;
+}
+
 .narration-container {
   position: absolute;
   z-index: 5;
   padding: 0.45rem;
   width: fit-content;
   max-width: min(88%, 26rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.narration-container.is-stack.h-center {
+  width: 94%;
+  max-width: 94%;
+}
+
+.narration-item {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.narration-container.is-stack .narration-item {
+  max-width: min(86%, 24rem);
+}
+
+.narration-item.align-left {
+  align-self: flex-start;
+}
+
+.narration-item.align-center {
+  align-self: center;
+}
+
+.narration-item.align-right {
+  align-self: flex-end;
 }
 
 /* Horizontal Positions */

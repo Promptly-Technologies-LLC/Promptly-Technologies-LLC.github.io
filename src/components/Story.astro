@@ -1,99 +1,128 @@
 ---
 import ThreePanelBlock from './ThreePanelBlock.astro';
-import ThreePanelRow from './ThreePanelRow.astro';
-import Feature from './Feature.astro';
-import siteProperties from '../customizations/siteproperties.json';
+import TwoOverWideBlock from './TwoOverWideBlock.astro';
+import TwoPlusAccentBlock from './TwoPlusAccentBlock.astro';
 import type { ComicPanelProps } from '../types/comicpanel';
 ---
 
 <section class="relative flex flex-col w-full items-center" id="story">
   <div class="headercontainer pt-12">
-    <p class="pb-12">
+    <p class="pb-10">
       Every hero needs support. Let us be yours. Just mail in our <a href="/#contact">Contact</a> form!
     </p>
   </div>
+
   <div class="headercontainer">
-    <h2 class="pb-8">Our Story</h2>
+    <h2 class="pb-4">Working Heroes Need Data!</h2>
   </div>
 
   <ThreePanelBlock
-    widthClass="xl:w-3/4"
+    widthClass="w-full xl:w-3/4"
     orientation="right"
     panels={[
       {
-        text: "In 2022, OpenAI released ChatGPT, making powerful AI available for pennies for anyone to use.",
-        backgroundImage: '/images/SamAltman.jpg',
-        altText: 'OpenAI CEO Sam Altman hanging out with poor people',
+        text: "Heroic organizations run on data. Capes don't know where they're needed just by magic!",
+        backgroundImage: '/images/story/act1-p1-myth.webp',
+        altText: 'Two caped superheroes stand atop a dark brick rooftop parapet, squinting uncertainly into a shadowed city skyline at night',
         horizontalPosition: 'left',
         verticalPosition: 'top',
       },
       {
-        text: "Now we hurtle toward the future at speed. It's terrifying, but it also gives each of us the power to shape the world.",
-        backgroundImage: '/images/future.jpg',
-        altText: 'A person falling into a wormhole',
+        text: "They're plugged into the intelligence layer of a living, breathing city.",
+        backgroundImage: '/images/story/act1-p2-intelligence.webp',
+        altText: 'Close-up of a dispatch monitor and smartphone displaying live pink-and-teal city feeds for police, social, and EMS alerts',
         horizontalPosition: 'left',
         verticalPosition: 'top',
       },
       {
-        text: "Or so I hope. I'm <a href='https://christophercarrollsmith.com/'>Christopher Smith</a>, and I founded Promptly to build AI-powered software for small businesses and nonprofits.",
-        backgroundImage: '/images/chris.jpg',
-        altText: 'A cartoon of Christopher Smith with an intern and a dog',
-        horizontalPosition: 'left',
-        verticalPosition: 'bottom',
+        backgroundImage: '/images/story/act1-p3-logistics.webp',
+        altText: 'The Quartermaster steps forward in a warm brick mission control room with engineers at dual monitors beneath a glowing city routing mapboard',
+        objectPosition: 'center top',
+        narrations: [
+          {
+            text: 'They do routing, logistics, information sharing, coordination, and security.',
+            horizontalPosition: 'center',
+            verticalPosition: 'bottom',
+            align: 'left',
+          },
+          {
+            text: "That's where we come in.",
+            horizontalPosition: 'center',
+            verticalPosition: 'bottom',
+            align: 'right',
+          },
+        ],
       },
     ] satisfies ComicPanelProps[]}
   />
 
-  <Feature />
+  <div class="headercontainer pt-14">
+    <h2 class="pb-4">Heroic Knowledge Infrastructure</h2>
+  </div>
 
-  <ThreePanelRow
-    widthClass="xl:w-3/4"
+  <TwoOverWideBlock
+    widthClass="w-full xl:w-3/4"
     panels={[
       {
-        text: "We recently launched <a href='https://scribert.com'>Scribert</a>, a subscription audio transcription app.",
-        backgroundImage: '/images/podcaster.jpg',
-        altText: 'Young Asian woman records a podcast in a studio',
-        verticalPosition: 'top',
+        text: "At Promptly, we're building utility-scale knowledge infrastructure to power heroic coordination.",
+        backgroundImage: '/images/story/act3-b1-p1-utility.webp',
+        altText: 'A civic water tower and vertical-lift steel truss bridge overlooking a river town at twilight, with glowing teal network nodes woven into the steelwork',
         horizontalPosition: 'left',
+        verticalPosition: 'top',
       },
       {
-        text: `We also publish a free newsletter on how to use AI tools, <a href='${siteProperties.substackUrl}/'>A Knowledge Worker's Guide to the Singularity</a>.`,
-        backgroundImage: '/images/AIart.jpg',
-        altText: 'An artist uses a futuristic paintbrush stylus on a digital device',
+        text: 'New technologies like machine intelligence and formal verification make it easier to do than ever.',
+        backgroundImage: '/images/story/act3-b1-p2-newtech.webp',
+        altText: 'A brass-and-glass automaton sorts luminous data blocks alongside a civic engineer verifying them with a caliper and green checkmark stamp over a pink-to-teal paint splash',
+        variant: 'unbounded',
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        objectPosition: 'center bottom',
+      },
+      {
+        backgroundImage: '/images/story/act3-b1-p4-humangood.webp',
+        altText: 'A sunlit historic brick town square bustling with neighbors, cyclists, and farmers-market stalls, while a faint pink-and-teal intelligence layer glows quietly between the cobblestones',
+        objectPosition: 'center 60%',
+        narrations: [
+          {
+            text: 'Most of our funding comes through clients from philanthropic sources.',
+            horizontalPosition: 'left',
+            verticalPosition: 'top',
+          },
+          {
+            text: "We're focused on putting data into service for community-building and human good.",
+            horizontalPosition: 'right',
+            verticalPosition: 'bottom',
+          },
+        ],
+      },
+    ] satisfies ComicPanelProps[]}
+  />
+
+  <TwoPlusAccentBlock
+    widthClass="w-full xl:w-3/4"
+    panels={[
+      {
+        text: "You don't even need to know, before you talk to us, how data can help you.",
+        backgroundImage: '/images/story/act3-b2-p1-noprep.webp',
+        altText: 'A relieved prospective client sits across a wooden table gesturing toward a whimsical tangled ink cloud of question marks, sticky notes, and yarn above their head',
+        horizontalPosition: 'left',
+        verticalPosition: 'top',
+      },
+      {
+        text: 'Just sit down with us and tell us your problems...',
+        backgroundImage: '/images/story/act3-b2-p2-sitdown.webp',
+        altText: 'Over-the-shoulder view across a warm wooden table with two steaming coffee mugs and an open sketchbook as the Quartermaster leans forward with a pen, listening',
+        horizontalPosition: 'left',
+        verticalPosition: 'top',
+      },
+      {
+        text: "...and we'll see what we can do for you.",
+        backgroundImage: '/images/story/act3-b2-p3-cliffhanger.webp',
+        altText: 'The Quartermaster sketches the first line onto a blank sketchbook page, lifting off as a glowing pink-to-teal ribbon arrow pointing straight down toward the Contact form',
+        variant: 'unbounded',
         horizontalPosition: 'right',
         verticalPosition: 'top',
-      },
-      {
-        text: 'And we offer corporate trainings and educational seminars on AI workflows online and in person in the Albany, NY Capital Region.',
-        backgroundImage: '/images/classroom.jpg',
-        altText: 'A futuristic classroom with a teacher and students',
-        verticalPosition: 'top',
-      },
-    ] satisfies ComicPanelProps[]}
-  />
-
-  <ThreePanelBlock
-    widthClass="xl:w-3/4"
-    orientation="left"
-    panels={[
-      {
-        text: "At Promptly, we're working toward a future in which AI serves the cause of human thriving.",
-        backgroundImage: '/images/greening.jpg',
-        altText: 'Robot gazes up through the canopy of a forest',
-        verticalPosition: 'top',
-      },
-      {
-        text: 'This requires new business and training paradigms that give workers equity ownership of models that train on their work.',
-        backgroundImage: '/images/opensource.jpg',
-        altText: 'Plucky open-source developers collaborate together in a shared workspace',
-        horizontalPosition: 'left',
-        verticalPosition: 'bottom',
-      },
-      {
-        text: "Contact us today to discuss how you can support this mission. Let's partner to empower small businesses and non-profits through AI!",
-        backgroundImage: '/images/nonprofit.jpg',
-        altText: 'A diverse team of nonprofit volunteers',
-        verticalPosition: 'bottom',
       },
     ] satisfies ComicPanelProps[]}
   />

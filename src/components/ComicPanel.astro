@@ -1,31 +1,72 @@
 ---
 import './ComicPanel.css';
 import ComicNarration from './ComicNarration.astro';
+import type { ComicNarrationPlacement, ComicPanelProps } from '../types/comicpanel';
 
-interface Props {
-  text?: string;
-  backgroundImage: string;
-  altText?: string;
-  verticalPosition?: 'top' | 'center' | 'bottom';
-  horizontalPosition?: 'left' | 'center' | 'right';
-}
+type Props = ComicPanelProps;
 
 const {
   text,
+  narrations,
   backgroundImage,
   altText = 'Comic Background',
   verticalPosition = 'center',
   horizontalPosition = 'center',
+  variant = 'bounded',
+  objectPosition,
 } = Astro.props;
+
+const captions: ComicNarrationPlacement[] =
+  narrations ?? (text ? [{ text, verticalPosition, horizontalPosition }] : []);
+
+/** Group captions sharing the same anchor corner so they stack cleanly without overlapping. */
+interface CaptionGroup {
+  v: 'top' | 'center' | 'bottom';
+  h: 'left' | 'center' | 'right';
+  items: ComicNarrationPlacement[];
+}
+
+const groups: CaptionGroup[] = [];
+for (const caption of captions) {
+  const v = caption.verticalPosition ?? 'center';
+  const h = caption.horizontalPosition ?? 'center';
+  const existing = groups.find((g) => g.v === v && g.h === h);
+  if (existing) {
+    existing.items.push(caption);
+  } else {
+    groups.push({ v, h, items: [caption] });
+  }
+}
 ---
 
-<div class="comic-panel-container" style={`--panel-image: url("${backgroundImage}")`}>
-  <img class="comic-panel-image" src={backgroundImage} alt={altText} />
+<div
+  class:list={['comic-panel-container', { 'is-unbounded': variant === 'unbounded' }]}
+  style={`--panel-image: url("${backgroundImage}")`}
+>
+  <img
+    class="comic-panel-image"
+    src={backgroundImage}
+    alt={altText}
+    loading="lazy"
+    decoding="async"
+    style={objectPosition ? `object-position: ${objectPosition}` : undefined}
+  />
   {
-    text && (
-      <span class={`narration-container v-${verticalPosition} h-${horizontalPosition}`}>
-        <ComicNarration text={text} />
-      </span>
-    )
+    groups.map((group) => (
+      <div
+        class:list={[
+          'narration-container',
+          `v-${group.v}`,
+          `h-${group.h}`,
+          { 'is-stack': group.items.length > 1 },
+        ]}
+      >
+        {group.items.map((caption) => (
+          <span class:list={['narration-item', caption.align ? `align-${caption.align}` : undefined]}>
+            <ComicNarration text={caption.text} />
+          </span>
+        ))}
+      </div>
+    ))
   }
 </div>

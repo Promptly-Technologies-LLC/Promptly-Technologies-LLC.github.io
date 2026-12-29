@@ -1,7 +1,7 @@
 {
     "src": "images/cover",
-    "widths": [800, 1200, 1600],
-    "mobile": { "src": "images/cover-mobile", "widths": [480, 800, 1200] },
-    "alt": "Two workers guide a crane-lifted pipeline from documents to a spreadsheet",
-    "script": "Utility-scale<br/>knowledge infrastructure"
+    "widths": [800, 1200, 1344],
+    "mobile": { "src": "images/cover-mobile", "widths": [480, 640, 832] },
+    "alt": "A civic hero stands atop a brick parapet overlooking Troy, New York and its vertical lift bridge at twilight as glowing pink and teal data streams radiate across the city",
+    "script": "Data systems to power<br/>your heroic work"
 }

@@ -10,7 +10,14 @@
   overflow: hidden;
 }
 
-/* Paper stock clouding and weft blended over printed panel art and captions. */
+/* Unbounded accent panels float borderless directly on the warm newsprint page stock. */
+.comic-panel-container.is-unbounded {
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+
+/* Paper stock weft blended over printed bounded panel art and captions. */
 .comic-panel-container::after {
   content: '';
   position: absolute;
@@ -21,6 +28,10 @@
   background-repeat: repeat;
   background-size: var(--paper-texture-size);
   mix-blend-mode: multiply;
+}
+
+.comic-panel-container.is-unbounded::after {
+  display: none;
 }
 
 @media print, (forced-colors: active) {
@@ -37,28 +48,68 @@
   z-index: 0;
 }
 
+.comic-panel-container.is-unbounded .comic-panel-image {
+  object-fit: contain;
+}
+
+.comic-panel-container.is-unbounded .narration-container.h-center {
+  width: max-content;
+  max-width: 96%;
+}
+
 .narration-container {
   position: absolute;
-  z-index: 3;
-  padding: 2%;
-  width: 85%;
+  z-index: 5;
+  padding: 0.45rem;
+  width: fit-content;
+  max-width: min(88%, 26rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.narration-container.is-stack.h-center {
+  width: 94%;
+  max-width: 94%;
+}
+
+.narration-item {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.narration-container.is-stack .narration-item {
+  max-width: min(86%, 24rem);
+}
+
+.narration-item.align-left {
+  align-self: flex-start;
+}
+
+.narration-item.align-center {
+  align-self: center;
+}
+
+.narration-item.align-right {
+  align-self: flex-end;
 }
 
 /* Horizontal Positions */
 .narration-container.h-left {
-  left: 2%;
-  max-width: 60%;
+  left: 1.5%;
+  max-width: min(74%, 24rem);
 }
 
 .narration-container.h-right {
-  right: 2%;
-  max-width: 60%;
+  right: 1.5%;
+  max-width: min(74%, 24rem);
 }
 
-@media only screen and (max-width: 300px) {
+@media only screen and (max-width: 640px) {
   .narration-container.h-left,
   .narration-container.h-right {
-    max-width: none;
+    max-width: min(72%, 18rem);
   }
 }
 
@@ -69,11 +120,11 @@
 
 /* Vertical Positions */
 .narration-container.v-top {
-  top: 2%;
+  top: 1.5%;
 }
 
 .narration-container.v-bottom {
-  bottom: 2%;
+  bottom: 1.5%;
 }
 
 .narration-container.v-center {
